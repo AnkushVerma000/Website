@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ankush Verma — PhD Scholar & Chemical Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080c12;
+      --bg2: #0d1320;
+      --bg3: #111827;
+      --accent: #00d4ff;
+      --accent2: #7b61ff;
+      --accent3: #00ffa3;
+      --text: #e8edf5;
+      --muted: #8090a8;
+      --border: rgba(255,255,255,0.07);
+      --card: rgba(255,255,255,0.03);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: 0.4; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.2rem 4rem; display: flex; justify-content: space-between; align-items: center; background: rgba(8,12,18,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+
+    #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+    .hero-bg-glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
+    .hero-bg-glow2 { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(123,97,255,0.06) 0%, transparent 70%); bottom: -50px; left: 10%; pointer-events: none; }
+    .hero-content { max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; text-align: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2); border-radius: 100px; padding: 0.35rem 1rem; font-size: 0.8rem; color: var(--accent); font-family: 'DM Mono', monospace; margin-bottom: 1.5rem; animation: fadeUp 0.6s ease forwards; }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+    .hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3.5rem, 7vw, 6.5rem); line-height: 1; letter-spacing: -3px; margin-bottom: 0.5rem; animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-name .accent-line { display: block; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-title { font-size: 1.1rem; color: var(--muted); margin-bottom: 2rem; font-weight: 300; animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-title strong { color: var(--text); font-weight: 500; }
+    .hero-desc { max-width: 560px; font-size: 1.05rem; color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; animation: fadeUp 0.6s 0.3s ease both; text-align: justify; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.4s ease both; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent); color: var(--bg); padding: 0.85rem 2rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: all 0.2s; letter-spacing: 0.3px; }
+    .btn-primary:hover { background: #00b8dc; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,255,0.3); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--border); color: var(--text); padding: 0.85rem 2rem; border-radius: 6px; font-weight: 500; font-size: 0.9rem; text-decoration: none; transition: all 0.2s; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--border); animation: fadeUp 0.6s 0.5s ease both; flex-wrap: wrap; justify-content: center; }
+    .stat-number { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; color: var(--text); line-height: 1; }
+    .stat-number span { color: var(--accent); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.8px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    section { padding: 6rem 4rem; position: relative; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-tag { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+    .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+    .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 1rem; }
+    .section-subtitle { color: var(--muted); font-size: 1rem; max-width: 500px; line-height: 1.7; margin-bottom: 3.5rem; }
+
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-text p { color: var(--muted); font-size: 1rem; line-height: 1.85; margin-bottom: 1.2rem; text-align: justify; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-info { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.5rem; }
+    .info-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; display: block; }
+    .info-value { font-size: 0.92rem; color: var(--text); }
+    .info-value a { color: var(--accent); text-decoration: none; }
+    .info-value a:hover { text-decoration: underline; }
+    .skills-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem; letter-spacing: -0.5px; }
+    .skill-bars { display: flex; flex-direction: column; gap: 1.1rem; }
+    .skill-bar-header { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
+    .skill-bar-name { font-size: 0.88rem; font-weight: 500; color: var(--text); }
+    .skill-bar-pct { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); }
+    .skill-bar-track { height: 3px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .skill-bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform-origin: left; animation: barGrow 1.2s ease forwards; }
+    @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    #experience { background: var(--bg); }
+    .timeline { position: relative; padding-left: 2.5rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent); }
+    .timeline-item { position: relative; margin-bottom: 2rem; padding: 1.75rem 2rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; transition: border-color 0.2s, transform 0.2s; }
+    .timeline-item:hover { border-color: rgba(0,212,255,0.25); transform: translateX(4px); }
+    .timeline-item::before { content: ''; position: absolute; left: -2.83rem; top: 1.85rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .timeline-period { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .timeline-role { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.5px; margin-bottom: 0.25rem; }
+    .timeline-company { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .location-tag { background: rgba(123,97,255,0.12); color: var(--accent2); border-radius: 100px; padding: 0.15rem 0.6rem; font-size: 0.7rem; border: 1px solid rgba(123,97,255,0.2); }
+    .timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.75; }
+    .timeline-desc ul { margin-top: 0.5rem; padding-left: 1.2rem; }
+    .timeline-desc li { margin-bottom: 0.35rem; }
+
+    #education { background: var(--bg2); }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden; }
+    .edu-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .edu-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-4px); }
+    .edu-badge { display: inline-block; background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15); color: var(--accent); border-radius: 100px; padding: 0.25rem 0.75rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.8px; margin-bottom: 1rem; }
+    .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.5px; margin-bottom: 0.3rem; }
+    .edu-school { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .edu-period { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--accent2); }
+    .edu-detail { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.6; }
+
+    #research { background: var(--bg); }
+    .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .research-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; transition: all 0.25s; }
+    .research-card:hover { border-color: rgba(0,255,163,0.3); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .research-type { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.25rem 0.75rem; border-radius: 100px; display: inline-block; margin-bottom: 1rem; }
+    .type-publication { background: rgba(0,255,163,0.08); color: var(--accent3); border: 1px solid rgba(0,255,163,0.15); }
+    .type-project { background: rgba(123,97,255,0.08); color: var(--accent2); border: 1px solid rgba(123,97,255,0.15); }
+    .research-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.4px; margin-bottom: 0.75rem; line-height: 1.3; }
+    .research-desc { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+    .research-meta { margin-top: 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+    .research-venue { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+    .research-link { color: var(--accent); font-size: 0.82rem; text-decoration: none; transition: gap 0.2s; }
+    .research-link:hover { text-decoration: underline; }
+
+    #skills-sec { background: var(--bg2); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .skill-category { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; transition: border-color 0.2s; }
+    .skill-category:hover { border-color: rgba(0,212,255,0.2); }
+    .skill-cat-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.75rem; font-size: 0.78rem; color: var(--muted); transition: all 0.2s; }
+    .skill-tag:hover { border-color: var(--accent); color: var(--text); }
+
+    #contact { background: var(--bg); }
+    .contact-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    .contact-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .contact-detail-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.2rem; }
+    .contact-detail-value { font-size: 0.95rem; color: var(--text); }
+    .contact-detail-value a { color: var(--accent); text-decoration: none; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .form-input, .form-textarea { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; transition: border-color 0.2s; outline: none; }
+    .form-input:focus, .form-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,255,0.06); }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: white; padding: 0.9rem 2rem; border-radius: 8px; font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.9rem; cursor: pointer; letter-spacing: 0.3px; transition: all 0.25s; align-self: flex-start; }
+    .form-submit:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,212,255,0.25); }
+
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 2.5rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-size: 0.83rem; color: var(--muted); }
+    .footer-socials { display: flex; gap: 1rem; }
+    .social-btn { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; transition: all 0.2s; font-size: 0.75rem; font-family: 'DM Mono', monospace; }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.3); border-radius: 3px; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      .about-grid, .edu-grid, .research-grid, .skills-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Ankush Verma<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#skills-sec">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">PhD Scholar · IIT Kanpur · 2025–Present</div>
+    <h1 class="hero-name">
+      Ankush
+      <span class="accent-line">Verma</span>
+    </h1>
+    <p class="hero-title">
+      <strong>Chemical Engineer</strong> · Flexible Gas Sensors · CFD Simulation · Freelance Research Analyst
+    </p>
+    <p class="hero-desc">
+      PhD scholar at IIT Kanpur researching flexible gas sensors for VOC and multigas detection.
+      Former intern at ONGC, DRDO, and NFL. Passionate about sustainable engineering solutions and cross-disciplinary innovation.
+    </p>
+    <div class="hero-cta">
+      <a href="#research" class="btn-primary">View Research ↗</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">5<span>+</span></div>
+        <div class="stat-label">Internships</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2<span>+</span></div>
+        <div class="stat-label">Publications</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">20<span>+</span></div>
+        <div class="stat-label">Freelance Clients Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">7K<span>+</span></div>
+        <div class="stat-label">LinkedIn Followers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-tag">About Me</div>
+        <h2 class="section-title">Researcher.<br>Engineer.<br>Builder.</h2>
+        <p>I'm <strong>Ankush Verma</strong>, a PhD scholar in Chemical Engineering at <strong>IIT Kanpur</strong>, working on next-generation flexible gas sensors for volatile organic compound (VOC) and multigas detection. My research sits at the intersection of materials science, microfabrication, and real-world environmental sensing — with the goal of building wearable, low-cost, and highly sensitive sensor platforms.</p>
+        <p>I graduated with a <strong>BTech in Chemical Engineering from NIT Hamirpur</strong> (2021–2025), backed by hands-on internships at <strong>ONGC</strong>, <strong>DRDO CFEES</strong>, and <strong>National Fertilizers Limited</strong>. During my final year, I simultaneously grew a freelance career in CFD simulation and research analysis, serving 20+ global clients through Upwork and PreScouter.</p>
+        <p>Outside the lab, I'm drawn to <strong>quantum computing, energy systems, and cross-disciplinary innovation</strong>. I've published research on shock-to-detonation transition and quantum teleportation, competed in national hackathons, and mentored peers through NIT Hamirpur's Training & Placement Cell.</p>
+        <div class="about-info">
+          <div>
+            <span class="info-label">Location</span>
+            <span class="info-value">Kanpur, UP · India</span>
+          </div>
+          <div>
+            <span class="info-label">Email</span>
+            <span class="info-value"><a href="mailto:vermaankush2004@gmail.com">vermaankush2004@gmail.com</a></span>
+          </div>
+          <div>
+            <span class="info-label">Phone</span>
+            <span class="info-value">+91 7018605607</span>
+          </div>
+          <div>
+            <span class="info-label">GitHub</span>
+            <span class="info-value"><a href="https://github.com/AnkushVerma000" target="_blank">AnkushVerma000</a></span>
+          </div>
+          <div>
+            <span class="info-label">Freelance</span>
+            <span class="info-value" style="color: var(--accent3);">● Available</span>
+          </div>
+          <div>
+            <span class="info-label">LinkedIn</span>
+            <span class="info-value"><a href="https://www.linkedin.com/in/ankush-verma-075979226" target="_blank">ankush-verma</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:1.5rem;">
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.75rem;">
+          <div style="font-family:'Syne',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:1rem; color:var(--text);">🎓 Currently</div>
+          <p style="font-size:0.9rem; color:var(--muted); line-height:1.75;">PhD Scholar · Chemical Engineering<br><strong style="color:var(--text)">IIT Kanpur</strong> · 2025–Present<br><span style="color:var(--accent); font-size:0.82rem; font-family:'DM Mono',monospace;">Flexible Gas Sensors for VOC Detection</span></p>
+        </div>
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.75rem;">
+          <div style="font-family:'Syne',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:1rem; color:var(--text);">🔬 Research Interests</div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <span style="background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.15); color:var(--accent); border-radius:6px; padding:0.3rem 0.75rem; font-size:0.78rem;">Flexible Gas Sensors</span>
+            <span style="background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.15); color:var(--accent); border-radius:6px; padding:0.3rem 0.75rem; font-size:0.78rem;">VOC Detection</span>
+            <span style="background:rgba(123,97,255,0.08); border:1px solid rgba(123,97,255,0.2); color:var(--accent2); border-radius:6px; padding:0.3rem 0.75rem; font-size:0.78rem;">CFD Simulation</span>
+            <span style="background:rgba(123,97,255,0.08); border:1px solid rgba(123,97,255,0.2); color:var(--accent2); border-radius:6px; padding:0.3rem 0.75rem; font-size:0.78rem;">Quantum Computing</span>
+          </div>
+        </div>
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.75rem;">
+          <div style="font-family:'Syne',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:1rem; color:var(--text);">🌍 Open To</div>
+          <p style="font-size:0.88rem; color:var(--muted); line-height:1.75;">Research collaborations · Freelance CFD & simulation projects · Academic partnerships · Speaking on quantum computing & chemical engineering</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-tag">Career</div>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-subtitle">From industrial internships to international freelance clients — a journey built on skills and consistency.</p>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-period">Aug 2025 – Present</div>
+        <div class="timeline-role">Chief Technology Officer</div>
+        <div class="timeline-company">EssayShark <span class="location-tag">Remote · Freelance</span></div>
+        <div class="timeline-desc">Leading technology strategy and development as CTO for EssayShark's freelance operations.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">Aug 2024 – Feb 2026 · 1 yr 7 mos</div>
+        <div class="timeline-role">Professional Freelancer — CFD & Research Analyst</div>
+        <div class="timeline-company">Upwork / PreScouter / LinkedIn <span class="location-tag">Remote · International</span></div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Performed advanced CFD simulations using ANSYS Fluent and COMSOL Multiphysics for industrial and academic projects — fluid flow, heat transfer, liquid–liquid cooling, and heat exchanger optimisation.</li>
+            <li>Worked as Research Analyst at PreScouter, supporting technology research for global industry partners.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">May 2024 – Jun 2024 · 2 mos</div>
+        <div class="timeline-role">Summer Intern</div>
+        <div class="timeline-company">Oil and Natural Gas Corporation (ONGC) <span class="location-tag">Ahmedabad · On-site</span></div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Studied well logging processes, crude oil extraction techniques including water cut analysis and API gravity testing.</li>
+            <li>Investigated and enhanced ETP processes, implementing advanced wastewater management technologies.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">May 2023 – Jun 2023 · 2 mos</div>
+        <div class="timeline-role">Summer Intern</div>
+        <div class="timeline-company">National Fertilizers Limited (NFL) <span class="location-tag">Nangal, Punjab · On-site</span></div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Monitored urea and ammonia production processes, ensuring efficiency and safety compliance.</li>
+            <li>Conducted safety assessments and implemented process improvements in chemical production environments.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">Dec 2022 – Feb 2023 · 2 mos</div>
+        <div class="timeline-role">Research Intern — Shock to Detonation Transition</div>
+        <div class="timeline-company">DRDO CFEES <span class="location-tag">Delhi · On-site</span></div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Research on Shock to Detonation Transition of explosives: PETN, Nitromethane, CL-20, RDX/HMX composites.</li>
+            <li>Coordinated a team of 10 under a 'D' Scientist, analysing temperature, pressure, density, and pore-size variations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-period">Nov 2022 – Mar 2023</div>
+        <div class="timeline-role">Junior Researcher — Quantum ML</div>
+        <div class="timeline-company">Qkrishi <span class="location-tag">Remote</span></div>
+        <div class="timeline-desc">Worked on quantum machine learning and quantum computing algorithm .</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="section-tag">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+    <p class="section-subtitle">Built on a strong foundation in chemical engineering, enriched by quantum computing and interdisciplinary research.</p>
+    <div class="edu-grid">
+
+      <div class="edu-card">
+        <div class="edu-badge">2025 – Present</div>
+        <div class="edu-degree">Doctor of Philosophy (PhD)</div>
+        <div class="edu-school">Indian Institute of Technology, Kanpur</div>
+        <div class="edu-period">Chemical Engineering</div>
+        <div class="edu-detail">Research focus: <strong style="color:var(--text)">Flexible Gas Sensors</strong> for VOC and multigas detection — bridging materials engineering with practical sensing systems.</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-badge">2021 – 2025</div>
+        <div class="edu-degree">Bachelor of Technology (BTech)</div>
+        <div class="edu-school">National Institute of Technology, Hamirpur</div>
+        <div class="edu-period">Chemical Engineering</div>
+        <div class="edu-detail">Expertise in CFD, process engineering, and simulation. Completed multiple industrial internships and a thriving freelance research career alongside academics.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="container">
+    <div class="section-tag">Publications & Projects</div>
+    <h2 class="section-title">Research Work</h2>
+    <p class="section-subtitle">From detonation physics to quantum teleportation — exploring the frontiers of engineering and science.</p>
+    <div class="research-grid">
+
+      <div class="research-card">
+        <span class="research-type type-publication">Publication</span>
+        <div class="research-title">Shock to Detonation Transition of Explosives</div>
+        <div class="research-desc">Studied SDT properties in PETN, Nitromethane, CL-20-based, and RDX/HMX/NTO composite explosives — analysing temperature, pressure, density, volume, and pore-size variations during detonation transition.</div>
+        <div class="research-meta">
+          <span class="research-venue">Zenodo · Apr 2023</span>
+          <a href="https://zenodo.org/records/7790666#.ZEgOBXZBzb1" target="_blank" class="research-link">View Paper →</a>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <span class="research-type type-publication">Publication</span>
+        <div class="research-title">Quantum Teleportation Using Quantum Entanglement</div>
+        <div class="research-desc">A secure communication system leveraging quantum entanglement to transmit binary messages without a physical medium — enabling potential communication across interstellar distances.</div>
+        <div class="research-meta">
+          <span class="research-venue">ResearchGate · Aug 2024</span>
+          <a href="https://www.researchgate.net/publication/383313092_Quantum_Teleportation_Using_Quantum_Entanglement" target="_blank" class="research-link">View Paper →</a>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <span class="research-type type-project">BTech Project</span>
+        <div class="research-title">Bumpy Surface Cylinders for Flow Control & Heat Transfer Enhancement using Non-Newtonian Fluid</div>
+        <div class="research-desc">This project investigates flow control and heat transfer enhancement around a circular cylinder with bumpy surfaces using both Newtonian and non-Newtonian (power-law) fluids through CFD. Square bumps at 0°, 45°, and 90° were studied for their influence on drag coefficient, lift coefficient, pressure distribution, and heat transfer under laminar flow. Simulations in ANSYS Fluent solved incompressible Navier–Stokes and energy equations across Re 10–50, Pr 0.7–1000, and power-law indices n = 0.2–1.5. Shear-thinning fluids showed higher heat transfer and lower drag; the 0° bump orientation gave best thermal performance.</div>
+        <div class="research-meta">
+          <span class="research-venue">NIT Hamirpur · Jul 2024 – Mar 2025</span>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <span class="research-type type-project">Project</span>
+        <div class="research-title">Smart Blind Glasses</div>
+        <div class="research-desc">Assistive eyewear enabling visually impaired individuals to read printed text — replacing reliance on Braille. The system captures camera frames at ~5 fps, performs real-time OCR on detected text, and converts the output to speech in the user's local language, enabling independent access to written information.</div>
+        <div class="research-meta">
+          <span class="research-venue">NIT Hamirpur · Jan 2023 – Jul 2023</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="certifications" style="background: var(--bg2);">
+  <div class="container">
+    <div class="section-tag">Licenses & Certifications</div>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-subtitle">A track record of continuous learning across quantum computing, engineering, design, and competitive hacking.</p>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:1.2rem;">
+
+      <div class="edu-card">
+        <div class="edu-badge">Oct 2025</div>
+        <div class="edu-degree">Digital Twins</div>
+        <div class="edu-school">Coursera</div>
+        <div class="edu-detail" style="margin-top:0.6rem;">Skills: Digital Twins</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-badge">Apr 2023 · ID 54364724575477</div>
+        <div class="edu-degree">Introduction to Quantum Computing</div>
+        <div class="edu-school">Frontier Technology Institute</div>
+        <div class="edu-detail" style="margin-top:0.6rem;">Skills: Quantum Technology · Python · +1 skill</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-badge">Nov 2022</div>
+        <div class="edu-degree">HAQS Quantum Computing Hackathon</div>
+        <div class="edu-school">qBraid</div>
+        <div class="edu-detail" style="margin-top:0.6rem;">Certificate of Completion</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-badge">2022</div>
+        <div class="edu-degree">Qiskit Global Summer School 2022</div>
+        <div class="edu-school">IBM</div>
+        <div class="edu-detail" style="margin-top:0.6rem; color: var(--accent3);">🏆 Quantum Excellence Award</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-badge">Feb 2022</div>
+        <div class="edu-degree">🏆 Winner — Best Beginner's Hack, Electrothon 4.0</div>
+        <div class="edu-school">SPEC_NITH Alumni</div>
+        <div class="edu-detail" style="margin-top:0.6rem;"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills-sec">
+  <div class="container">
+    <div class="section-tag">Technical Stack</div>
+    <h2 class="section-title">Skills</h2>
+    <p class="section-subtitle">A diverse toolkit spanning simulation software, research methodologies, programming, and chemical engineering.</p>
+    <div class="skills-grid">
+
+      <div class="skill-category">
+        <div class="skill-cat-title">⚗️ Simulation & CFD</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ANSYS Fluent</span>
+          <span class="skill-tag">COMSOL Multiphysics</span>
+          <span class="skill-tag">MATLAB</span>
+          <span class="skill-tag">CFD Analysis</span>
+          <span class="skill-tag">Heat Transfer</span>
+          <span class="skill-tag">Fluid Dynamics</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-title">🔬 Research</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Flexible Gas Sensors</span>
+          <span class="skill-tag">VOC Detection</span>
+          <span class="skill-tag">Explosives SDT</span>
+          <span class="skill-tag">PreScouter Analysis</span>
+          <span class="skill-tag">Technical Writing</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-title">⚛️ Quantum & Programming</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Qiskit</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Quantum Entanglement</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-title">🏭 Chemical Engineering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Process Engineering</span>
+          <span class="skill-tag">ETP Processes</span>
+          <span class="skill-tag">Crude Oil Extraction</span>
+          <span class="skill-tag">Urea/Ammonia Production</span>
+          <span class="skill-tag">Safety Protocols</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-title">💼 Professional</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Freelancing (Upwork)</span>
+          <span class="skill-tag">Client Management</span>
+          <span class="skill-tag">Project Management</span>
+          <span class="skill-tag">Team Leadership</span>
+          <span class="skill-tag">CTO Experience</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-title">🌱 Societies & Volunteering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Dravya ChE Society</span>
+          <span class="skill-tag">Team Vibhav</span>
+          <span class="skill-tag">T&P Cell NIT'H</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-wrapper">
+      <div>
+        <p style="color:var(--muted); margin-bottom: 2.5rem; line-height:1.8;">Open to research collaborations, freelance CFD/simulation projects, and exciting opportunities in chemical engineering and sensor technologies.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-value">Kanpur, Uttar Pradesh, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value"><a href="mailto:vermaankush2004@gmail.com">vermaankush2004@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-value">+91 7018605607</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🔗</div>
+          <div>
+            <div class="contact-detail-label">LinkedIn</div>
+            <div class="contact-detail-value"><a href="https://www.linkedin.com/in/ankush-verma-075979226" target="_blank">ankush-verma-075979226</a></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" action="https://formspree.io/f/mgonaanp" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" name="name" placeholder="Your name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" name="email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" name="subject" placeholder="Research collaboration / Freelance project / Other"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" name="message" placeholder="Tell me about your project or inquiry..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+      <div id="thank-you" style="display: none; color: var(--text); font-size: 1.1rem; margin-top: 2rem;">Thank you for your message! I'll get back to you soon.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2026 Ankush Verma · PhD Scholar, IIT Kanpur</div>
+  <div class="footer-socials">
+    <a href="https://www.linkedin.com/in/ankush-verma-075979226" target="_blank" class="social-btn">in</a>
+    <a href="https://github.com/AnkushVerma000" target="_blank" class="social-btn">gh</a>
+    <a href="https://www.researchgate.net" target="_blank" class="social-btn">RG</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+        });
+  });
+</script>
+
+<script>
+  document.querySelector('.contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
+    }).then(response => {
+      if (response.ok) {
+        form.style.display = 'none';
+        document.getElementById('thank-you').style.display = 'block';
+      } else {
+        alert('Oops! There was a problem submitting your form. Please try again.');
+      }
+    }).catch(error => {
+      alert('Oops! There was a problem submitting your form. Please try again.');
+    });
+  });
+</script>
+</body>
+</html>
